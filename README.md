@@ -94,3 +94,29 @@ The installer structure is adapted from the official `rimworld-together` templat
 [CubeCoders/AMPTemplates](https://github.com/CubeCoders/AMPTemplates).
 
 Server software: [rwmt/Multiplayer](https://github.com/rwmt/Multiplayer) — not affiliated with this template.
+
+---
+
+# AMP Template: Stormforge
+
+An AMP Generic Module template for the official **Stormforge Dedicated Server**
+(Steam app `5486900`, Windows-only build), run on Linux under Wine + Xvfb in the
+`cubecoders/ampbase:wine-stable` container.
+
+> **Credit.** Stormforge and its dedicated server are the work of **Roboto Games**
+> ([playstormforge.com](https://www.playstormforge.com/)). This repository only contains an AMP
+> template that downloads the official server through SteamCMD and runs it. Please report server
+> bugs to Roboto Games, not here.
+
+> **Status (2026-11-14): early.** The server was verified to start, generate a world, load an
+> imported single-player world and listen on UDP 8017 under Wine + Xvfb. The AMP instance itself
+> has not yet been verified end-to-end.
+
+## Notes
+
+- Game port: **UDP 8017** (`port` in `settings.json`). No separate query port was observed.
+- Settings live in `settings.json` next to `StormforgeServer.exe`; the server rewrites it at
+  start-up (e.g. it stores the generated world's ID in `worldPrefabID`).
+- **Importing a single-player world:** copy
+  `%USERPROFILE%\AppData\LocalLow\RobotoGames\Stormforge\Saves\<steamid>\Worlds\<world id>`
+  into the server's `Saves/Worlds/`, then set *World ID To Load* to `<world id>`.
